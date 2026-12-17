@@ -63,9 +63,20 @@ class LayoutTest < Minitest::Test
     define_method("test_#{layout}_shows_no_alert_without_station_messages") do
       refute_includes Page.new(layout, fixture("departures")).markup, ALERT_ICON
     end
+
+    define_method("test_#{layout}_shows_a_cancelled_arrival") do
+      data = fixture("departures")
+      arrival_at_destination(data).merge!("isCancelled" => true, "et" => "Cancelled")
+
+      assert_equal "Cancelled", Page.new(layout, data).rows.first.last
+    end
   end
 
   private
+
+  def arrival_at_destination(data)
+    data["trainServices"].first["subsequentCallingPoints"].first["callingPoint"].last
+  end
 
   def with_messages(*messages)
     fixture("departures").merge("nrccMessages" => messages.map { |message| { "Value" => message } })

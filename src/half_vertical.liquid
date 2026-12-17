@@ -48,7 +48,7 @@
                     </td>
                     <td>
                         <span class="label">
-                            {% if destination.isCancelled == "true" %}
+                            {% if destination.isCancelled == true %}
                             Cancelled
                             {% elsif destination.et != "On time" and destination.et != "Delayed" %}
                             Est {{ destination.et }}
