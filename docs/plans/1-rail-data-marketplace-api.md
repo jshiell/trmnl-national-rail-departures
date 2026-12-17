@@ -111,3 +111,5 @@ Fixtures are hand-trimmed copies of real responses in `test/fixtures/`; shapes n
 None (the repo has no tests).
 
 ## Deviations
+
+- Cycle 1 (commit "Add layout test harness"): `Gemfile` also lists `base64`, which `liquid` 5.14.1 needs on Ruby 4 but does not declare.

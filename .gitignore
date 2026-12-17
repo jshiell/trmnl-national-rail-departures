@@ -1,2 +1,4 @@
 .DS_Store
 /test-data/
+_build/
+.bundle/
