@@ -113,3 +113,5 @@ None (the repo has no tests).
 ## Deviations
 
 - Cycle 1 (commit "Add layout test harness"): `Gemfile` also lists `base64`, which `liquid` 5.14.1 needs on Ruby 4 but does not declare.
+- Cycles 3–8 (commits "Show station messages from the new API" to "Cover a board with no scheduled services"): test data for each variant is built in `test/layout_test.rb` from `departures.json`; no further fixture files were added.
+- Verification (no code change): `trmnlp build` timed out because Ruby could not open a connection to `api1.raildata.org.uk` from the sandbox (`curl` could). The live build was run with a throwaway shim, outside the repo, that sent `trmnlp`'s polling request through `curl`.
