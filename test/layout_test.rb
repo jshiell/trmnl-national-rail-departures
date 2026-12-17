@@ -8,6 +8,7 @@ class LayoutTest < Minitest::Test
 
   LONG = {
     headers: LONG_HEADERS,
+    split_destination: "Sutton (London) & Wimbledon",
     rows: [
       ["12:05", "Sutton (London)", "1", "On time", "12:24"],
       ["12:13", "Three Bridges", "3", "Expected 12:18", "Est 12:50"]
@@ -16,6 +17,7 @@ class LayoutTest < Minitest::Test
   }.freeze
   SHORT = {
     headers: SHORT_HEADERS,
+    split_destination: "SUO & WIM",
     rows: [
       ["12:05", "SUO", "1", "", "12:24"],
       ["12:13", "TBD", "3", "Exp 12:18", "Est 12:50"]
@@ -69,6 +71,13 @@ class LayoutTest < Minitest::Test
       arrival_at_destination(data).merge!("isCancelled" => true, "et" => "Cancelled")
 
       assert_equal "Cancelled", Page.new(layout, data).rows.first.last
+    end
+
+    define_method("test_#{layout}_shows_both_destinations_of_a_splitting_train") do
+      data = fixture("departures")
+      data["trainServices"].first["destination"] << { "locationName" => "Wimbledon", "crs" => "WIM" }
+
+      assert_equal expected[:split_destination], Page.new(layout, data).rows.first[1]
     end
   end
 

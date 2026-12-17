@@ -34,7 +34,7 @@
                         {% endif %}
                         {% endif %}
                     </td>
-                    <td><span class="label" data-clamp="1">{{ service.destination[0].locationName }}</span></td>
+                    <td><span class="label" data-clamp="1">{{ service.destination | map: "locationName" | join: " & " }}</span></td>
                     <td><span class="label">{{ service.platform }}</span></td>
                     <td>
                         <span class="label">
