@@ -1,13 +1,13 @@
 <div class="layout layout--top">
     <div class="flex flex--col stretch-x">
-        {% if result.nrccMessages.message %}
+        {% if nrccMessages.message %}
         <div class="flex flex--row flex--left">
             <div class="image image-stroke">{{ alert_logo }}</div>
             <div class="description stretch-x" data-clamp="3">
-                {% if result.nrccMessages.message.first %}
-                {{ result.nrccMessages.message | join: " " | strip_html }}
+                {% if nrccMessages.message.first %}
+                {{ nrccMessages.message | join: " " | strip_html }}
                 {% else %}
-                {{ result.nrccMessages.message | strip_html }}
+                {{ nrccMessages.message | strip_html }}
                 {% endif %}
             </div>
         </div>
@@ -24,8 +24,8 @@
             </thead>
             <tbody>
                 {% if result_count > 0 %}
-                {% for service in result.trainServices.service %}
-                {% assign destination = service.subsequentCallingPoints.callingPointList.callingPoint | where: "crs", result.filtercrs | first %}
+                {% for service in trainServices %}
+                {% assign destination = service.subsequentCallingPoints[0].callingPoint | where: "crs", filtercrs | first %}
                 <tr>
                     <td>
                         <span class="label">{{ service.std }}</span>
@@ -38,7 +38,7 @@
                         {% endif %}
                         {% endif %}
                     </td>
-                    <td><span class="label" data-clamp="1">{{ service.destination.location.crs }}</span></td>
+                    <td><span class="label" data-clamp="1">{{ service.destination[0].crs }}</span></td>
                     <td><span class="label">{{ service.platform }}</span></td>
                     <td>
                         <span class="label">
@@ -75,6 +75,6 @@
     </div>
 </div>
 <div class="title_bar">
-    <span class="title">{{ result.crs }} to {{ result.filtercrs }}</span>
-    <span class="instance">{{  result.generatedAt | date: "%H:%M - %d/%m/%y" }}</span>
+    <span class="title">{{ crs }} to {{ filtercrs }}</span>
+    <span class="instance">{{  generatedAt | date: "%H:%M - %d/%m/%y" }}</span>
 </div>

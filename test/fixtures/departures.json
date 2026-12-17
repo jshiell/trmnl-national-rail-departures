@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-17T12:01:54.8124828+00:00",
+  "locationName": "St Albans",
+  "crs": "SAC",
+  "filterLocationName": "London St Pancras (Intl)",
+  "filtercrs": "STP",
+  "trainServices": [
+    {
+      "std": "12:05",
+      "etd": "On time",
+      "platform": "1",
+      "destination": [{ "locationName": "Sutton (London)", "crs": "SUO" }],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            { "locationName": "Radlett", "crs": "RDT", "st": "12:10", "et": "On time", "isCancelled": false },
+            { "locationName": "London St Pancras (Intl)", "crs": "STP", "st": "12:24", "et": "On time", "isCancelled": false }
+          ]
+        }
+      ]
+    },
+    {
+      "std": "12:13",
+      "etd": "12:18",
+      "platform": "3",
+      "destination": [{ "locationName": "Three Bridges", "crs": "TBD" }],
+      "subsequentCallingPoints": [
+        {
+          "callingPoint": [
+            { "locationName": "London St Pancras (Intl)", "crs": "STP", "st": "12:45", "et": "12:50", "isCancelled": false }
+          ]
+        }
+      ]
+    }
+  ]
+}

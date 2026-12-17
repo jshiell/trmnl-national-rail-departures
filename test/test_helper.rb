@@ -20,9 +20,11 @@ class Page
 
   def headers = texts(markup, "th")
 
-  def rows
-    texts_of(markup[%r{<tbody>.*</tbody>}m], "tr").map { |row| texts(row, "td") }
-  end
+  def rows = row_markup.map { |row| texts(row, "td") }
+
+  def row_markup = texts_of(markup[%r{<tbody>.*</tbody>}m], "tr")
+
+  def title_bar = texts(markup[%r{<div class="title_bar">.*}m], "span")
 
   private
 
