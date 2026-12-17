@@ -102,6 +102,13 @@ class LayoutTest < Minitest::Test
         assert_equal ["National Rail Departures"], page.title_bar
       end
     end
+
+    define_method("test_#{layout}_says_when_no_services_are_scheduled") do
+      data = fixture("departures")
+      data.delete("trainServices")
+
+      assert_equal [["No services scheduled"]], Page.new(layout, data).rows
+    end
   end
 
   private
