@@ -21,7 +21,7 @@
             <tbody>
                 {% if result_count > 0 %}
                 {% for service in trainServices %}
-                {% assign destination = service.subsequentCallingPoints[0].callingPoint | where: "crs", filtercrs | first %}
+                {% assign destination = service.subsequentCallingPoints | map: "callingPoint" | where: "crs", filtercrs | first %}
                 <tr>
                     <td>
                         <span class="label">{{ service.std }}</span>

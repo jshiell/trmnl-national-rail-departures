@@ -79,6 +79,14 @@ class LayoutTest < Minitest::Test
 
       assert_equal expected[:split_destination], Page.new(layout, data).rows.first[1]
     end
+
+    define_method("test_#{layout}_finds_the_arrival_in_any_calling_point_list") do
+      data = fixture("departures")
+      other_portion = { "callingPoint" => [{ "crs" => "WIM", "st" => "13:00", "et" => "On time" }] }
+      data["trainServices"].first["subsequentCallingPoints"].unshift(other_portion)
+
+      assert_equal "12:24", Page.new(layout, data).rows.first.last
+    end
   end
 
   private
