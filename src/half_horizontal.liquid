@@ -60,7 +60,13 @@
                 {% else %}
                 <tr>
                     <td colspan="5">
-                        <span class="label">No services scheduled</span>
+                        <span class="label">
+                            {% if generatedAt %}
+                            No services scheduled
+                            {% else %}
+                            Unable to fetch departures – check your Rail Data Marketplace API key and station codes
+                            {% endif %}
+                        </span>
                     </td>
                 </tr>
                 {% endif %}
@@ -69,6 +75,10 @@
     </div>
 </div>
 <div class="title_bar">
+    {% if generatedAt %}
     <span class="title">From {{ locationName }} to {{ filterLocationName }}</span>
     <span class="instance">{{  generatedAt | date: "%H:%M on %d/%m/%y" }}</span>
+    {% else %}
+    <span class="title">National Rail Departures</span>
+    {% endif %}
 </div>

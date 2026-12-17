@@ -28,6 +28,12 @@ class LayoutTest < Minitest::Test
   LAYOUTS = { "full" => LONG, "half_horizontal" => LONG, "half_vertical" => SHORT, "quadrant" => SHORT }.freeze
   FAST_TRAIN_ICON = "M15,4A8,8"
   ALERT_ICON = "M12,2L1,21H23"
+  FETCH_ERROR = "Unable to fetch departures – check your Rail Data Marketplace API key and station codes"
+  REJECTED_RESPONSES = {
+    "bad_key" => { "fault" => { "faultstring" => "Invalid ApiKey" } },
+    "bad_station" => { "Message" => "Invalid crs code supplied" },
+    "empty_response" => {}
+  }.freeze
 
   LAYOUTS.each do |layout, expected|
     define_method("test_#{layout}_shows_table_headers") do
@@ -86,6 +92,15 @@ class LayoutTest < Minitest::Test
       data["trainServices"].first["subsequentCallingPoints"].unshift(other_portion)
 
       assert_equal "12:24", Page.new(layout, data).rows.first.last
+    end
+
+    REJECTED_RESPONSES.each do |name, response|
+      define_method("test_#{layout}_reports_the_#{name}") do
+        page = Page.new(layout, response)
+
+        assert_equal [[FETCH_ERROR]], page.rows
+        assert_equal ["National Rail Departures"], page.title_bar
+      end
     end
   end
 
