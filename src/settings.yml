@@ -21,7 +21,7 @@ custom_fields:
     <strong>Prerequisites</strong>
     <br>
     You will need:<br>
-    1. A National Rail API key. If you don't already have one, you can request one <a href="http://realtime.nationalrail.co.uk/OpenLDBWSRegistration">at the National Rail Developers website</a>.<br>
+    1. A Rail Data Marketplace API key. Register <a href="https://raildata.org.uk">at the Rail Data Marketplace</a>, subscribe to the "Live Departure Board" product, and use its consumer key.<br>
     2. The CRS code for your departure and destination stations, which can be found <a href="https://www.nationalrail.co.uk/">on the National Rail website</a>.
     <br><br>
     <strong>Attributions</strong>
@@ -41,8 +41,8 @@ custom_fields:
 - keyname: api_key
   field_type: string
   name: API Key
-  description: Your API key for the National Rail web services
-  help_text: <a href="https://realtime.nationalrail.co.uk/OpenLDBWSRegistration/">You must register for an API key</a> if you don't already have one
+  description: Your Rail Data Marketplace API key
+  help_text: The consumer key for the "Live Departure Board" product on the <a href="https://raildata.org.uk">Rail Data Marketplace</a>. Old National Rail (OpenLDBWS) keys do not work.
 - keyname: fast_train_threshold
   field_type: number
   name: Fast Trains Threshold (Minutes)
