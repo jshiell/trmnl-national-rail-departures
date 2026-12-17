@@ -25,6 +25,7 @@ class LayoutTest < Minitest::Test
 
   LAYOUTS = { "full" => LONG, "half_horizontal" => LONG, "half_vertical" => SHORT, "quadrant" => SHORT }.freeze
   FAST_TRAIN_ICON = "M15,4A8,8"
+  ALERT_ICON = "M12,2L1,21H23"
 
   LAYOUTS.each do |layout, expected|
     define_method("test_#{layout}_shows_table_headers") do
@@ -44,9 +45,31 @@ class LayoutTest < Minitest::Test
 
       assert_equal [true, false], rows.map { |row| row.include?(FAST_TRAIN_ICON) }
     end
+
+    define_method("test_#{layout}_shows_a_station_message_without_links") do
+      page = Page.new(layout, with_messages('Lifts are <a href="https://example.org">out of order</a>.'))
+
+      assert_equal "Lifts are out of order.", page.message
+      refute_includes page.markup, "<a "
+    end
+
+    define_method("test_#{layout}_shows_all_station_messages") do
+      page = Page.new(layout, with_messages("Buses replace trains.", '<p>See <a href="https://example.org">details</a>.</p>'))
+
+      assert_equal "Buses replace trains. See details.", page.message
+      refute_includes page.markup, "<a "
+    end
+
+    define_method("test_#{layout}_shows_no_alert_without_station_messages") do
+      refute_includes Page.new(layout, fixture("departures")).markup, ALERT_ICON
+    end
   end
 
   private
+
+  def with_messages(*messages)
+    fixture("departures").merge("nrccMessages" => messages.map { |message| { "Value" => message } })
+  end
 
   def fixture(name) = JSON.parse(File.read("#{__dir__}/fixtures/#{name}.json"))
 

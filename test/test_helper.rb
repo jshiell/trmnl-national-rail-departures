@@ -24,6 +24,11 @@ class Page
 
   def row_markup = texts_of(markup[%r{<tbody>.*</tbody>}m], "tr")
 
+  def message
+    html = markup[%r{<div class="description[^>]*>(.*?)</div>}m, 1]
+    html && plain_text(html)
+  end
+
   def title_bar = texts(markup[%r{<div class="title_bar">.*}m], "span")
 
   private
